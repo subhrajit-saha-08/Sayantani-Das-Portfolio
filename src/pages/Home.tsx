@@ -112,9 +112,12 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <span className="w-fit rounded-full bg-blush px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-rose">
-                  {p.category}
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="w-fit rounded-full bg-blush px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-rose">
+                    {p.category}
+                  </span>
+                  <span className="text-xs font-medium text-plum/80">By {SITE.name}</span>
+                </div>
                 <h3 className="mt-3 font-serif text-lg font-semibold leading-snug text-plum">{p.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-mute">{p.excerpt}</p>
                 <button

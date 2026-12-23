@@ -128,78 +128,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type Post = {
-  id: number;
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string;
-  read: string;
-  image: string;
-};
-
-export const POSTS: Post[] = [
-  {
-    id: 1,
-    title: "Union Budget 2024: Key Highlights & Takeaways",
-    excerpt:
-      "The Union Budget is always one of the most anticipated events in India, for businesses and the general public alike. Here is what changed and what it means for you.",
-    category: "Economy",
-    date: "Aug 2, 2024",
-    read: "4 min read",
-    image: IMG.charts,
-  },
-  {
-    id: 2,
-    title: "Skyrocket Your Wealth with These Top Stock Market Investment Tips",
-    excerpt:
-      "Stock market investing has become one of the most attractive asset classes among the young generation. Learn how compounding can work in your favour.",
-    category: "Investing",
-    date: "Jul 18, 2024",
-    read: "6 min read",
-    image: IMG.stocks,
-  },
-  {
-    id: 3,
-    title: "How to Choose the Right Type of Mutual Fund for Your Goals",
-    excerpt:
-      "Choosing the perfect mutual fund scheme to match your goals is like finding the right piece of a puzzle. A simple framework to help you decide.",
-    category: "Mutual Funds",
-    date: "Jun 25, 2024",
-    read: "5 min read",
-    image: IMG.piggy,
-  },
-  {
-    id: 4,
-    title: "Term Insurance Explained: What Every First-Time Buyer Should Know",
-    excerpt:
-      "From sum assured to claim settlement ratio, here is a jargon-free breakdown of how to pick a term plan with confidence.",
-    category: "Insurance",
-    date: "Jun 4, 2024",
-    read: "5 min read",
-    image: IMG.desk2,
-  },
-  {
-    id: 5,
-    title: "Understanding Candlestick Charts: A Beginner's Walkthrough",
-    excerpt:
-      "Candlestick patterns can look intimidating at first. This guide breaks down the basics so you can read the market with more clarity.",
-    category: "Investing",
-    date: "May 15, 2024",
-    read: "7 min read",
-    image: IMG.candle,
-  },
-  {
-    id: 6,
-    title: "Smart Saving Habits: Build Your Emergency Fund in 6 Steps",
-    excerpt:
-      "An emergency fund is the foundation of financial security. Follow these six practical steps to build yours without stress.",
-    category: "Personal Finance",
-    date: "Apr 29, 2024",
-    read: "4 min read",
-    image: IMG.piggy2,
-  },
-];
+export { POSTS, type BlogBlock, type Post } from "./blogsData";
 
 export type Achievement = {
   id: number;
