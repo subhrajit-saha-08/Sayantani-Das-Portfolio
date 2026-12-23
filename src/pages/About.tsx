@@ -3,22 +3,36 @@ import { IMG, SITE, type Page } from "../data";
 import { Btn, PageBanner, SectionTitle } from "../components/Layout";
 
 const skills = [
-  "SEO Content Writing",
-  "B2B Content Strategy",
-  "On-page SEO",
-  "Website Content Audit",
-  "Backlink Analysis",
-  "HTML5 Basics",
-  "Video & Reels",
-  "Infographics",
-  "Wix",
-  "WordPress",
+  "On-Page & Off-Page SEO",
+  "SEO Blogs & Articles",
+  "Technical Content Writing",
+  "Copywriting & Brand Messaging",
+  "Social Media Content",
+  "Academic Writing",
+  "Keyword Research",
+  "Search Intent Mapping",
+  "Competitor Content Analysis",
+  "Content Strategy & Calendars",
+  "Proofreading & Editing",
+  "Readability Optimisation",
 ];
 
 const journey = [
-  { year: "Now", title: "BFSI Content Developer", text: "Creating SEO blogs, location pages, product pages and guides for leading finance and insurance brands." },
-  { year: "Project", title: "Website Content Audit", text: "Audited around 500 URLs for Bajaj Housing Finance Limited — data validation, on-page SEO, content evaluation and backlink analysis." },
-  { year: "Growth", title: "Audio-Visual Content", text: "Expanded into videos, images and infographics to help brands boost social media reach and engagement." },
+  {
+    year: "Focus",
+    title: "Senior SEO Content Writer & Content Developer",
+    text: "Creating research-driven, audience-focused and search-optimised content across diverse industries — aligning every piece with brand objectives, search intent and audience expectations.",
+  },
+  {
+    year: "Strategy",
+    title: "Content Strategy & Editorial Planning",
+    text: "Building keyword research frameworks, competitor content analyses, search intent mapping and editorial calendars that turn organic search into a consistent growth channel.",
+  },
+  {
+    year: "Craft",
+    title: "Technical, Copywriting & Social Content",
+    text: "Transforming complex subjects into engaging blogs, landing pages, product guides, email copy and social campaigns across LinkedIn, Instagram and Facebook.",
+  },
 ];
 
 export default function About({ go }: { go: (p: Page) => void }) {
@@ -43,26 +57,24 @@ export default function About({ go }: { go: (p: Page) => void }) {
         </div>
         <div className="space-y-5 leading-relaxed text-mute md:col-span-3">
           <h2 className="font-serif text-3xl font-semibold text-plum">
-            Hi, I'm {SITE.name.split(" ")[0]} — a storyteller for finance.
+            Writing content that ranks and resonates.
           </h2>
           <p>
-            I am a Content Developer with 1 year and 10 months of experience in creating SEO-optimised blogs
-            and articles for multiple esteemed BFSI clients, including HDFC Life, Bajaj Broking, Poonawalla
-            Fincorp, Groww, ClearTax, Navi and Acko. In addition to written content, I specialise in
-            developing audio-visual content such as videos, images and infographics, helping clients boost
-            their social media reach and engagement.
+            I'm a Senior SEO Content Writer and Content Developer with 4+ years of experience in creating
+            research-driven, audience-focused and search-optimised content across diverse industries.
           </p>
           <p>
-            My expertise lies in helping businesses drive website traffic by optimising blogs, articles,
-            location pages, product pages and guides to rank higher on Google's SERP — ultimately converting
-            traffic into leads. With a solid understanding of HTML5 syntax, I am adept at structuring and
-            developing content for webpages. I also have hands-on experience with content management systems
-            like Wix and WordPress.
+            My expertise spans on-page and off-page SEO, technical content writing, copywriting, social media
+            content and academic writing. I specialise in simplifying complex subjects and transforming them
+            into engaging content that informs, persuades and connects with the target audience.
           </p>
           <p>
-            As an SEO content developer and B2B content strategist, I assist companies in achieving their
-            content marketing objectives by delivering the right message to the right audience through a
-            proven framework.
+            With a strong foundation in research, keyword optimisation, content strategy and storytelling, I
+            create content that aligns with brand objectives, search intent and audience expectations.
+          </p>
+          <p>
+            Whether it's an SEO-driven blog, a compelling website copy, a technical article or a social media
+            campaign, my approach combines creativity with strategic thinking to deliver meaningful content.
           </p>
           <div className="pt-2">
             <Btn onClick={() => go("contact")}>Work with me</Btn>

@@ -1,8 +1,25 @@
-import { ArrowRight, PenLine, Video, SearchCheck, Quote, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Compass,
+  FileCode2,
+  PenLine,
+  Quote,
+  SearchCheck,
+  Share2,
+  Sparkles,
+} from "lucide-react";
 import { CLIENTS, IMG, POSTS, SERVICES, SITE, STATS, type Page } from "../data";
 import { Btn, SectionTitle } from "../components/Layout";
 
-const icons = { pen: PenLine, video: Video, search: SearchCheck } as const;
+const icons = {
+  search: SearchCheck,
+  code: FileCode2,
+  pen: PenLine,
+  share: Share2,
+  compass: Compass,
+  sparkles: Sparkles,
+} as const;
 
 export default function Home({ go }: { go: (p: Page, postId?: number) => void }) {
   return (
@@ -15,12 +32,12 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
           <div className="order-2 text-center md:order-1 md:text-left">
             <p className="font-script text-3xl text-rose">Hello, I'm {SITE.name.split(" ")[0]}</p>
             <h1 className="mt-2 font-serif text-4xl font-semibold leading-tight text-plum sm:text-5xl lg:text-6xl">
-              Making finance <span className="italic text-rose">simple</span>, one story at a time.
+              Making content <span className="italic text-rose">rank</span>, engage and convert.
             </h1>
             <p className="mx-auto mt-6 max-w-lg leading-relaxed text-mute md:mx-0">
-              I'm a {SITE.role.toLowerCase()} who creates SEO-optimised blogs, videos and product guides
-              for leading banking, finance and insurance brands — turning complex topics into content
-              people actually enjoy reading.
+              I'm an SEO Content Writer and Content Developer specialising in writing engaging content for
+              websites, blogs, and social media platforms. I create search-optimised, audience-focused
+              content that strengthens brand visibility and drives engagement.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
               <Btn onClick={() => go("blogs")}>
@@ -45,8 +62,8 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
                   <Sparkles size={20} />
                 </span>
                 <div className="leading-tight">
-                  <p className="font-serif text-lg font-semibold text-plum">2+ years</p>
-                  <p className="text-xs text-mute">in BFSI content</p>
+                  <p className="font-serif text-lg font-semibold text-plum">{STATS[0].value} years</p>
+                  <p className="text-xs text-mute">SEO & content</p>
                 </div>
               </div>
             </div>
@@ -55,8 +72,8 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
       </section>
 
       {/* STATS */}
-      <section className="mx-auto -mt-8 max-w-5xl px-5">
-        <div className="relative z-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-blush-deep shadow-xl shadow-plum/10 md:grid-cols-4">
+      <section className="mx-auto -mt-8 max-w-4xl px-5">
+        <div className="relative z-10 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-blush-deep shadow-xl shadow-plum/10 sm:grid-cols-3">
           {STATS.map((s) => (
             <div key={s.label} className="bg-white px-4 py-7 text-center">
               <p className="font-serif text-4xl font-semibold text-rose">{s.value}</p>
@@ -130,17 +147,17 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
         <div className="md:col-span-3 md:pl-6">
           <p className="font-script text-2xl text-rose">A little about me</p>
           <h2 className="mt-1 font-serif text-3xl font-semibold text-plum sm:text-4xl">
-            Words that educate, engage and convert
+            Writing content that ranks and resonates
           </h2>
           <div className="mt-4 h-0.5 w-14 bg-champagne" />
           <p className="mt-5 leading-relaxed text-mute">
-            I'm a content developer with 1 year and 10 months of experience creating SEO-optimised blogs
-            and articles for esteemed BFSI clients including HDFC Life, Bajaj Broking, Poonawalla Fincorp,
-            Groww, ClearTax, Navi and Acko.
+            I'm a Senior SEO Content Writer and Content Developer with 4+ years of experience in creating
+            research-driven, audience-focused and search-optimised content across diverse industries.
           </p>
           <p className="mt-4 leading-relaxed text-mute">
-            My expertise lies in helping businesses drive website traffic by optimising blogs, location
-            pages, product pages and guides to rank higher on Google — and convert that traffic into leads.
+            My expertise spans on-page and off-page SEO, technical content writing, copywriting, social media
+            content and academic writing — simplifying complex subjects into engaging content that informs,
+            persuades and connects.
           </p>
           <div className="mt-7">
             <Btn variant="outline" onClick={() => go("about")}>
@@ -155,22 +172,31 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
         <div className="mx-auto max-w-6xl px-5">
           <SectionTitle
             eyebrow="What I do"
-            title="Content services for finance brands"
-            text="From search-friendly articles to scroll-stopping videos, here is how I help brands grow."
+            title="Content services I offer"
+            text="From search-optimised blogs to strategic copywriting, here is how I help brands grow."
           />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s) => {
-              const Icon = icons[s.icon as keyof typeof icons];
+              const Icon = icons[s.icon];
               return (
                 <div
                   key={s.title}
-                  className="group rounded-3xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-rose/10"
+                  className="group rounded-3xl bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-rose/10"
                 >
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blush-deep text-rose transition group-hover:bg-rose group-hover:text-white">
-                    <Icon size={28} />
-                  </span>
-                  <h3 className="mt-5 font-serif text-xl font-semibold text-plum">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-mute">{s.text}</p>
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blush-deep text-rose transition group-hover:bg-rose group-hover:text-white">
+                      <Icon size={22} />
+                    </span>
+                    <h3 className="font-serif text-xl font-semibold text-plum">{s.title}</h3>
+                  </div>
+                  <ul className="mt-5 space-y-2 text-sm text-mute">
+                    {s.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check size={15} className="mt-0.5 shrink-0 text-rose" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               );
             })}
@@ -183,11 +209,11 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
         <div className="mx-auto max-w-3xl px-5 text-center">
           <Quote className="mx-auto text-champagne" size={40} />
           <p className="mt-6 font-serif text-2xl italic leading-relaxed sm:text-3xl">
-            "Ananya turns dense financial topics into content our customers genuinely understand — and our
-            organic traffic shows it."
+            "{SITE.name.split(" ")[0]} turns complex topics into content our audience genuinely understands —
+            and our organic traffic shows it."
           </p>
           <p className="mt-6 text-sm uppercase tracking-[0.25em] text-champagne">
-            Marketing Lead · BFSI Client
+            Marketing Lead · Enterprise Client
           </p>
         </div>
       </section>

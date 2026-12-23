@@ -1,8 +1,8 @@
 // ====== Editable content: change names, text and images here ======
 export const SITE = {
-  name: "Ananya Sharma",
-  role: "BFSI Content Developer",
-  tagline: "SEO-led content for banking, finance & insurance brands",
+  name: "Sayantani Das Paul",
+  role: "SEO Content Writer & Content Developer",
+  tagline: "Making content rank, engage and convert",
   email: "hello@ananyasharma.com",
   phone: "+91 98765 43210",
   location: "India · Working with clients worldwide",
@@ -41,37 +41,90 @@ export const NAV: { id: Page; label: string }[] = [
 ];
 
 export const STATS = [
-  { value: "2+", label: "Years of experience" },
-  { value: "7+", label: "BFSI brands served" },
-  { value: "500", label: "URLs audited" },
+  { value: "10+", label: "Years of experience" },
+  { value: "20+", label: "Brands served" },
   { value: "100+", label: "Articles published" },
 ];
 
 export const CLIENTS = [
   "HDFC Life",
-  "Bajaj Broking",
+  "Mia by Tanishq",
+  "TATA AIG",
+  "Clear Tax",
   "Poonawalla Fincorp",
-  "Groww",
-  "ClearTax",
-  "Navi",
-  "Acko",
+  "ACKO",
+  "Star Health",
+  "No Broker",
 ];
 
-export const SERVICES = [
-  {
-    icon: "pen",
-    title: "SEO Blogs & Articles",
-    text: "Research-backed, search-optimised articles that explain complex financial topics simply and rank higher on Google.",
-  },
-  {
-    icon: "video",
-    title: "Audio-Visual Content",
-    text: "Short videos, graphics and infographics that lift social media reach and make finance feel approachable.",
-  },
+export type Service = {
+  icon: "search" | "code" | "pen" | "share" | "compass" | "sparkles";
+  title: string;
+  items: string[];
+};
+
+export const SERVICES: Service[] = [
   {
     icon: "search",
-    title: "Website Content Audits",
-    text: "On-page SEO checks, content evaluation and backlink analysis that turn existing pages into lead generators.",
+    title: "SEO Content Writing",
+    items: [
+      "On-page and off-page content",
+      "SEO blogs and articles",
+      "Landing pages",
+      "Keyword optimisation",
+      "Search intent-driven content",
+    ],
+  },
+  {
+    icon: "code",
+    title: "Technical Content Writing",
+    items: [
+      "Technical blogs and articles",
+      "Industry-specific content",
+      "Product guides",
+    ],
+  },
+  {
+    icon: "pen",
+    title: "Copywriting",
+    items: [
+      "Website copy",
+      "Promotional content",
+      "Email marketing copy",
+      "Product descriptions",
+      "Brand messaging",
+    ],
+  },
+  {
+    icon: "share",
+    title: "Social Media Content Writing",
+    items: [
+      "LinkedIn posts",
+      "Instagram captions",
+      "Facebook content",
+    ],
+  },
+  {
+    icon: "compass",
+    title: "Content Strategy & Planning",
+    items: [
+      "Keyword research",
+      "Competitor content analysis",
+      "Content calendars",
+      "Search intent mapping",
+      "Editorial planning",
+    ],
+  },
+  {
+    icon: "sparkles",
+    title: "Content Editing & Optimisation",
+    items: [
+      "Proofreading and editing",
+      "Content rewriting",
+      "SEO content updates",
+      "Fact-checking",
+      "Readability optimisation",
+    ],
   },
 ];
 
