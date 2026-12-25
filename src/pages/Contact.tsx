@@ -7,12 +7,56 @@ import { PageBanner } from "../components/Layout";
 const field =
   "w-full rounded-2xl border border-blush-deep bg-white px-5 py-3.5 text-sm outline-none transition focus:border-rose focus:ring-2 focus:ring-rose/20";
 
+const WEB3FORMS_KEY = "9c107077-3cde-4a1c-ad9a-83e9d8594a9f";
+
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    setSending(true);
+    setError("");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("botcheck")) {
+      setSending(false);
+      return;
+    }
+    const service = String(data.get("service") || "Portfolio Inquiry");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          from_name: `${SITE.name} Portfolio`,
+          subject: `New Inquiry: ${service}`,
+          name: data.get("name"),
+          email: data.get("email"),
+          phone: data.get("phone") || "Not provided",
+          service,
+          message: data.get("message"),
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        form.reset();
+        setSent(true);
+      } else {
+        setError(json.message || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setError("Network error. Please check your connection or email directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const info = [
@@ -71,27 +115,31 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-5">
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm font-medium text-plum">
                   Your Name *
-                  <input required className={field + " mt-2 font-normal"} placeholder="Jane Doe" />
+                  <input name="name" required className={field + " mt-2 font-normal"} placeholder="Jane Doe" />
                 </label>
                 <label className="block text-sm font-medium text-plum">
                   Your Email *
-                  <input required type="email" className={field + " mt-2 font-normal"} placeholder="jane@email.com" />
+                  <input name="email" required type="email" className={field + " mt-2 font-normal"} placeholder="jane@email.com" />
                 </label>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm font-medium text-plum">
                   Phone
-                  <input type="tel" className={field + " mt-2 font-normal"} placeholder="+91 ..." />
+                  <input name="phone" type="tel" className={field + " mt-2 font-normal"} placeholder="+91 ..." />
                 </label>
                 <label className="block text-sm font-medium text-plum">
                   Subject
-                  <select className={field + " mt-2 font-normal"} defaultValue="Blog / Article Writing">
-                    <option>Blog / Article Writing</option>
-                    <option>SEO Content Strategy</option>
-                    <option>Website Content Audit</option>
+                  <select name="service" className={field + " mt-2 font-normal"} defaultValue="SEO Content Writing">
+                    <option>SEO Content Writing</option>
+                    <option>Technical Content Writing</option>
+                    <option>Copywriting</option>
+                    <option>Social Media Content Writing</option>
+                    <option>Content Strategy & Planning</option>
+                    <option>Content Editing & Optimisation</option>
                     <option>Something else</option>
                   </select>
                 </label>
@@ -99,17 +147,22 @@ export default function Contact() {
               <label className="block text-sm font-medium text-plum">
                 Your Message *
                 <textarea
+                  name="message"
                   required
                   rows={5}
                   className={field + " mt-2 resize-none font-normal"}
                   placeholder="Tell me about your project..."
                 />
               </label>
+              {error && (
+                <p className="rounded-xl bg-blush px-4 py-2.5 text-sm text-rose-dark">{error}</p>
+              )}
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-plum py-3.5 font-medium text-white shadow-md shadow-plum/20 transition hover:bg-rose"
+                disabled={sending}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-plum py-3.5 font-medium text-white shadow-md shadow-plum/20 transition hover:bg-rose disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message <Send size={16} />
+                {sending ? "Sending..." : "Send Message"} <Send size={16} />
               </button>
             </form>
           )}

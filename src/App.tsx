@@ -7,19 +7,21 @@ import Blogs from "./pages/Blogs";
 import Achievements from "./pages/Achievements";
 import Contact from "./pages/Contact";
 
-const readHash = (): Page => {
-  const h = window.location.hash.replace("#/", "").replace("#", "") as Page;
-  return NAV.some((n) => n.id === h) ? h : "home";
+const readHash = (): { page: Page; postId: number | null } => {
+  const clean = window.location.hash.replace(/^#\/?/, "");
+  const [rawPage, rawId] = clean.split("/");
+  const page: Page = NAV.some((n) => n.id === rawPage) ? (rawPage as Page) : "home";
+  const parsedId = page === "blogs" && rawId ? Number(rawId) : NaN;
+  const postId = Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null;
+  return { page, postId };
 };
 
 export default function App() {
-  const [page, setPage] = useState<Page>(readHash);
-  const [selectedPostId, setSelectedPostId] = useState<number | null>(null);
+  const [{ page, postId: selectedPostId }, setRoute] = useState(readHash);
 
   useEffect(() => {
     const onHash = () => {
-      setPage(readHash());
-      setSelectedPostId(null);
+      setRoute(readHash());
       window.scrollTo({ top: 0 });
     };
     window.addEventListener("hashchange", onHash);
@@ -27,12 +29,10 @@ export default function App() {
   }, []);
 
   const go = useCallback((p: Page, postId?: number) => {
-    window.location.hash = "/" + p;
-    setPage(p);
-    setSelectedPostId(postId ?? null);
-    if (!postId) {
-      window.scrollTo({ top: 0 });
-    }
+    const nextPostId = p === "blogs" && postId ? postId : null;
+    window.location.hash = nextPostId ? `/${p}/${nextPostId}` : `/${p}`;
+    setRoute({ page: p, postId: nextPostId });
+    window.scrollTo({ top: 0 });
   }, []);
 
   return (
@@ -41,7 +41,7 @@ export default function App() {
       <main className="flex-1" key={page}>
         {page === "home" && <Home go={go} />}
         {page === "about" && <About go={go} />}
-        {page === "blogs" && <Blogs selectedPostId={selectedPostId} />}
+        {page === "blogs" && <Blogs selectedPostId={selectedPostId} go={go} />}
         {page === "achievements" && <Achievements go={go} />}
         {page === "contact" && <Contact />}
       </main>

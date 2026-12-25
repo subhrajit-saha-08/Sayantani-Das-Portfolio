@@ -85,12 +85,19 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
       {/* CLIENTS */}
       <section className="mx-auto max-w-6xl px-5 pb-6 pt-16 text-center">
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-mute">Trusted by leading brands</p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-          {CLIENTS.map((c) => (
-            <span key={c} className="font-serif text-xl text-plum/60 sm:text-2xl">
-              {c}
-            </span>
-          ))}
+        <div className="marquee-wrap relative mt-7 overflow-hidden py-2">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-cream to-transparent sm:w-20" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-cream to-transparent sm:w-20" />
+          <div className="animate-marquee flex w-max items-center gap-4">
+            {[...CLIENTS, ...CLIENTS].map((c, idx) => (
+              <span
+                key={`${c}-${idx}`}
+                className="whitespace-nowrap rounded-full border border-blush-deep bg-white px-6 py-2.5 font-serif text-lg text-plum/85 shadow-sm transition hover:border-rose/40 hover:text-plum sm:text-xl"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 

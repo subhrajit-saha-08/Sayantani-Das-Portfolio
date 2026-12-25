@@ -39,3 +39,21 @@ h1, h2, h3, h4 {
 .page-enter {
   animation: fadeUp 0.5s ease both;
 }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .animate-marquee {
+    animation: none;
+  }
+}

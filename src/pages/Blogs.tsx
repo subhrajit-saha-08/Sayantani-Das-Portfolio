@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Clock, Search, User } from "lucide-react";
-import { POSTS, SITE, type Post } from "../data";
+import { ArrowLeft, ArrowRight, Clock, List, Search, User } from "lucide-react";
+import { POSTS, SITE, type Page, type Post } from "../data";
 import { PageBanner } from "../components/Layout";
 
 function ArticleReader({
@@ -12,12 +12,45 @@ function ArticleReader({
   onBack: () => void;
   onSelect: (id: number) => void;
 }) {
+  const [progress, setProgress] = useState(0);
   const currentIdx = POSTS.findIndex((p) => p.id === post.id);
   const nextPost = POSTS[(currentIdx + 1) % POSTS.length];
 
+  const headings = useMemo(
+    () =>
+      post.content
+        .map((block, index) => (block.type === "heading" ? { id: `section-${index}`, text: block.text } : null))
+        .filter((h): h is { id: string; text: string } => h !== null),
+    [post.content]
+  );
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [post.id]);
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="page-enter bg-cream">
-      <article className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
+    <>
+      {/* Reading Progress Bar (outside .page-enter so transform doesn't break position: fixed) */}
+      <div className="fixed left-0 top-0 z-[60] h-1 w-full bg-blush-deep/60" aria-hidden="true">
+        <div
+          className="h-full bg-gradient-to-r from-plum via-rose to-champagne transition-[width] duration-150 ease-out"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
+      <div className="page-enter bg-cream">
+        <article className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
         <button
           onClick={onBack}
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-blush-deep bg-white px-4 py-2 text-sm font-medium text-plum transition hover:border-rose hover:text-rose"
@@ -53,12 +86,41 @@ function ArticleReader({
           <img src={post.image} alt={post.title} className="h-64 w-full object-cover sm:h-80" />
         </div>
 
+        {/* Table of Contents */}
+        {headings.length >= 2 && (
+          <nav
+            aria-label="Table of contents"
+            className="mt-8 rounded-2xl border border-blush-deep bg-white/80 p-5 shadow-sm"
+          >
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-rose">
+              <List size={14} /> In this article
+            </p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {headings.map((h) => (
+                <li key={h.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(h.id)}
+                    className="text-left text-sm text-plum/85 transition hover:text-rose hover:underline"
+                  >
+                    {h.text}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         {/* Structured Article Body */}
         <div className="mt-10 space-y-5 leading-relaxed text-ink/90">
           {post.content.map((block, i) => {
             if (block.type === "heading") {
               return (
-                <h2 key={i} className="pt-4 font-serif text-2xl font-semibold leading-snug text-plum">
+                <h2
+                  key={i}
+                  id={`section-${i}`}
+                  className="scroll-mt-24 pt-4 font-serif text-2xl font-semibold leading-snug text-plum"
+                >
                   {block.text}
                 </h2>
               );
@@ -135,16 +197,21 @@ function ArticleReader({
           )}
         </div>
       </article>
-    </div>
+      </div>
+    </>
   );
 }
 
-export default function Blogs({ selectedPostId }: { selectedPostId?: number | null }) {
+export default function Blogs({
+  selectedPostId,
+  go,
+}: {
+  selectedPostId?: number | null;
+  go: (p: Page, postId?: number) => void;
+}) {
   const [q, setQ] = useState("");
-  const [activePostId, setActivePostId] = useState<number | null>(selectedPostId ?? null);
 
   useEffect(() => {
-    setActivePostId(selectedPostId ?? null);
     if (selectedPostId) {
       setQ("");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -160,12 +227,12 @@ export default function Blogs({ selectedPostId }: { selectedPostId?: number | nu
   );
 
   const activePost = useMemo(
-    () => (activePostId ? POSTS.find((p) => p.id === activePostId) ?? null : null),
-    [activePostId]
+    () => (selectedPostId ? POSTS.find((p) => p.id === selectedPostId) ?? null : null),
+    [selectedPostId]
   );
 
   const openPost = (id: number) => {
-    setActivePostId(id);
+    go("blogs", id);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -174,7 +241,7 @@ export default function Blogs({ selectedPostId }: { selectedPostId?: number | nu
       <ArticleReader
         post={activePost}
         onBack={() => {
-          setActivePostId(null);
+          go("blogs");
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
         onSelect={openPost}
