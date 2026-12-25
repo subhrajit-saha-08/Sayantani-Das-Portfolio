@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Menu, X, Mail, Phone, ArrowUpRight } from "lucide-react";
-import { Instagram, Linkedin, Youtube } from "./Social";
+import { Linkedin } from "./Social";
 import { NAV, SITE, type Page } from "../data";
 import { cn } from "../utils/cn";
 
@@ -81,17 +81,15 @@ export function Footer({ go }: { go: NavFn }) {
           <p className="mt-1 text-xs uppercase tracking-[0.25em] text-champagne">{SITE.role}</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">{SITE.tagline}.</p>
           <div className="mt-5 flex gap-3">
-            {[Linkedin, Instagram, Youtube].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition hover:border-rose hover:bg-rose"
-                aria-label="Social link"
-              >
-                <Icon />
-              </a>
-            ))}
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition hover:border-rose hover:bg-rose"
+              aria-label="LinkedIn profile"
+            >
+              <Linkedin />
+            </a>
           </div>
         </div>
 
@@ -111,11 +109,15 @@ export function Footer({ go }: { go: NavFn }) {
         <div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-white">Let's talk</p>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-3">
-              <Mail size={16} className="text-champagne" /> {SITE.email}
+            <li>
+              <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 transition hover:text-champagne">
+                <Mail size={16} className="text-champagne" /> {SITE.email}
+              </a>
             </li>
-            <li className="flex items-center gap-3">
-              <Phone size={16} className="text-champagne" /> {SITE.phone}
+            <li>
+              <a href={`tel:${SITE.phone.replace(/\s+/g, "")}`} className="flex items-center gap-3 transition hover:text-champagne">
+                <Phone size={16} className="text-champagne" /> {SITE.phone}
+              </a>
             </li>
           </ul>
           <button

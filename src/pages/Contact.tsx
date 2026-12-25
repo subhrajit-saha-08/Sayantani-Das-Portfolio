@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Linkedin } from "../components/Social";
 import { SITE } from "../data";
 import { PageBanner } from "../components/Layout";
 
@@ -15,8 +16,9 @@ export default function Contact() {
   };
 
   const info = [
-    { icon: Mail, label: "Email", value: SITE.email },
-    { icon: Phone, label: "Phone", value: SITE.phone },
+    { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: Phone, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s+/g, "")}` },
+    { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/sayantani-das-55a9b888", href: SITE.linkedin, external: true },
     { icon: MapPin, label: "Location", value: SITE.location },
   ];
 
@@ -37,7 +39,18 @@ export default function Contact() {
               </span>
               <div className="min-w-0">
                 <p className="text-xs uppercase tracking-widest text-mute">{i.label}</p>
-                <p className="break-words font-medium text-plum">{i.value}</p>
+                {i.href ? (
+                  <a
+                    href={i.href}
+                    target={i.external ? "_blank" : undefined}
+                    rel={i.external ? "noopener noreferrer" : undefined}
+                    className="break-words font-medium text-plum transition hover:text-rose"
+                  >
+                    {i.value}
+                  </a>
+                ) : (
+                  <p className="break-words font-medium text-plum">{i.value}</p>
+                )}
               </div>
             </div>
           ))}

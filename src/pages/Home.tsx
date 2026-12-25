@@ -4,7 +4,6 @@ import {
   Compass,
   FileCode2,
   PenLine,
-  Quote,
   SearchCheck,
   Share2,
   Sparkles,
@@ -204,20 +203,6 @@ export default function Home({ go }: { go: (p: Page, postId?: number) => void })
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIAL */}
-      <section className="bg-plum py-14 text-white">
-        <div className="mx-auto max-w-3xl px-5 text-center">
-          <Quote className="mx-auto text-champagne" size={40} />
-          <p className="mt-6 font-serif text-2xl italic leading-relaxed sm:text-3xl">
-            "{SITE.name.split(" ")[0]} turns complex topics into content our audience genuinely understands —
-            and our organic traffic shows it."
-          </p>
-          <p className="mt-6 text-sm uppercase tracking-[0.25em] text-champagne">
-            Marketing Lead · Enterprise Client
-          </p>
         </div>
       </section>
 

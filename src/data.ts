@@ -3,9 +3,10 @@ export const SITE = {
   name: "Sayantani Das Paul",
   role: "SEO Content Writer & Content Developer",
   tagline: "Making content rank, engage and convert",
-  email: "hello@ananyasharma.com",
-  phone: "+91 98765 43210",
+  email: "sayantanidas1@gmail.com",
+  phone: "+91 80133 72479",
   location: "India · Working with clients worldwide",
+  linkedin: "https://www.linkedin.com/in/sayantani-das-55a9b888",
 };
 
 export const IMG = {

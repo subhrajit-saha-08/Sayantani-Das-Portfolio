@@ -2,9 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock, Search, User } from "lucide-react";
 import { POSTS, SITE, type Post } from "../data";
 import { PageBanner } from "../components/Layout";
-import { cn } from "../utils/cn";
-
-const cats = ["All Posts", ...Array.from(new Set(POSTS.map((p) => p.category)))];
 
 function ArticleReader({
   post,
@@ -143,14 +140,12 @@ function ArticleReader({
 }
 
 export default function Blogs({ selectedPostId }: { selectedPostId?: number | null }) {
-  const [cat, setCat] = useState("All Posts");
   const [q, setQ] = useState("");
   const [activePostId, setActivePostId] = useState<number | null>(selectedPostId ?? null);
 
   useEffect(() => {
     setActivePostId(selectedPostId ?? null);
     if (selectedPostId) {
-      setCat("All Posts");
       setQ("");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -158,12 +153,10 @@ export default function Blogs({ selectedPostId }: { selectedPostId?: number | nu
 
   const list = useMemo(
     () =>
-      POSTS.filter(
-        (p) =>
-          (cat === "All Posts" || p.category === cat) &&
-          (p.title + p.excerpt + p.category).toLowerCase().includes(q.toLowerCase())
+      POSTS.filter((p) =>
+        (p.title + p.excerpt + p.category).toLowerCase().includes(q.toLowerCase())
       ),
-    [cat, q]
+    [q]
   );
 
   const activePost = useMemo(
@@ -198,24 +191,11 @@ export default function Blogs({ selectedPostId }: { selectedPostId?: number | nu
       />
 
       <section className="mx-auto max-w-6xl px-5 py-14">
-        <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {cats.map((c) => (
-              <button
-                key={c}
-                onClick={() => setCat(c)}
-                className={cn(
-                  "rounded-full border px-4 py-2 text-sm transition",
-                  cat === c
-                    ? "border-plum bg-plum text-white"
-                    : "border-blush-deep bg-white text-ink/80 hover:border-rose hover:text-rose"
-                )}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-          <div className="relative w-full md:w-72">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-mute">
+            Showing {list.length} {list.length === 1 ? "article" : "articles"}
+          </p>
+          <div className="relative w-full sm:w-72">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-mute" />
             <input
               value={q}
