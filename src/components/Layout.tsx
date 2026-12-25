@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Menu, X, Mail, Phone, ArrowUpRight } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu, X, Mail, Phone, ArrowUp, ArrowUpRight } from "lucide-react";
 import { Linkedin } from "./Social";
 import { NAV, SITE, type Page } from "../data";
 import { cn } from "../utils/cn";
@@ -128,10 +128,34 @@ export function Footer({ go }: { go: NavFn }) {
           </button>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/55">
+      <div className="border-t border-white/10 py-5 text-center text-xs text-white/70">
         © {new Date().getFullYear()} {SITE.name}. All rights reserved.
       </div>
+      <BackToTop />
     </footer>
+  );
+}
+
+function BackToTop() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 450);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!show) return null;
+
+  return (
+    <button
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Back to top"
+      className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-blush-deep bg-white/95 text-plum shadow-lg shadow-plum/15 backdrop-blur transition hover:-translate-y-0.5 hover:border-rose hover:bg-rose hover:text-white"
+    >
+      <ArrowUp size={18} />
+    </button>
   );
 }
 

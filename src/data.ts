@@ -129,7 +129,8 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export { POSTS, type BlogBlock, type Post } from "./blogsData";
+export { POST_SUMMARIES, type PostMeta } from "./blogsMeta";
+export type { BlogBlock } from "./blogsData";
 
 export type Achievement = {
   id: number;

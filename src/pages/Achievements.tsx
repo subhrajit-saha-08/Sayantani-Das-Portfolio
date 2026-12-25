@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Award, BadgeCheck, CalendarDays, Eye, Trophy, X } from "lucide-react";
 import { ACHIEVEMENTS, type Achievement, type Page } from "../data";
 import { Btn, PageBanner } from "../components/Layout";
@@ -15,6 +15,15 @@ const categoryIcon = {
 export default function Achievements({ go }: { go: (p: Page) => void }) {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
   const [preview, setPreview] = useState<Achievement | null>(null);
+
+  useEffect(() => {
+    if (!preview) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreview(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [preview]);
 
   const list = useMemo(
     () => (cat === "All" ? ACHIEVEMENTS : ACHIEVEMENTS.filter((a) => a.category === cat)),
@@ -59,6 +68,8 @@ export default function Achievements({ go }: { go: (p: Page) => void }) {
                   <img
                     src={item.image}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-plum/45 via-transparent to-transparent" />

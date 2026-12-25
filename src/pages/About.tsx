@@ -51,6 +51,8 @@ export default function About({ go }: { go: (p: Page) => void }) {
             <img
               src={IMG.portrait2}
               alt={SITE.name}
+              loading="lazy"
+              decoding="async"
               className="relative h-[460px] w-full rounded-3xl object-cover shadow-xl"
             />
           </div>

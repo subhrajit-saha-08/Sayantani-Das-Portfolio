@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock, List, Search, User } from "lucide-react";
-import { POSTS, SITE, type Page, type Post } from "../data";
+import { POST_SUMMARIES, SITE, type BlogBlock, type Page, type PostMeta } from "../data";
 import { PageBanner } from "../components/Layout";
 
 function ArticleReader({
@@ -8,20 +8,32 @@ function ArticleReader({
   onBack,
   onSelect,
 }: {
-  post: Post;
+  post: PostMeta;
   onBack: () => void;
   onSelect: (id: number) => void;
 }) {
   const [progress, setProgress] = useState(0);
-  const currentIdx = POSTS.findIndex((p) => p.id === post.id);
-  const nextPost = POSTS[(currentIdx + 1) % POSTS.length];
+  const [content, setContent] = useState<BlogBlock[] | null>(null);
+  const currentIdx = POST_SUMMARIES.findIndex((p) => p.id === post.id);
+  const nextPost = POST_SUMMARIES[(currentIdx + 1) % POST_SUMMARIES.length];
+
+  useEffect(() => {
+    let active = true;
+    setContent(null);
+    import("../blogsData").then((mod) => {
+      if (active) setContent(mod.BLOG_CONTENTS[post.id] ?? []);
+    });
+    return () => {
+      active = false;
+    };
+  }, [post.id]);
 
   const headings = useMemo(
     () =>
-      post.content
+      (content ?? [])
         .map((block, index) => (block.type === "heading" ? { id: `section-${index}`, text: block.text } : null))
         .filter((h): h is { id: string; text: string } => h !== null),
-    [post.content]
+    [content]
   );
 
   useEffect(() => {
@@ -112,8 +124,15 @@ function ArticleReader({
         )}
 
         {/* Structured Article Body */}
+        {!content ? (
+          <div className="mt-10 space-y-4">
+            <div className="h-5 w-2/3 animate-pulse rounded-full bg-blush-deep/70" />
+            <div className="h-4 w-full animate-pulse rounded-full bg-blush-deep/50" />
+            <div className="h-4 w-5/6 animate-pulse rounded-full bg-blush-deep/50" />
+          </div>
+        ) : (
         <div className="mt-10 space-y-5 leading-relaxed text-ink/90">
-          {post.content.map((block, i) => {
+          {content.map((block, i) => {
             if (block.type === "heading") {
               return (
                 <h2
@@ -178,6 +197,7 @@ function ArticleReader({
             return null;
           })}
         </div>
+        )}
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-blush-deep pt-8">
           <button
@@ -220,14 +240,14 @@ export default function Blogs({
 
   const list = useMemo(
     () =>
-      POSTS.filter((p) =>
+      POST_SUMMARIES.filter((p) =>
         (p.title + p.excerpt + p.category).toLowerCase().includes(q.toLowerCase())
       ),
     [q]
   );
 
   const activePost = useMemo(
-    () => (selectedPostId ? POSTS.find((p) => p.id === selectedPostId) ?? null : null),
+    () => (selectedPostId ? POST_SUMMARIES.find((p) => p.id === selectedPostId) ?? null : null),
     [selectedPostId]
   );
 
@@ -287,6 +307,8 @@ export default function Blogs({
                   <img
                     src={p.image}
                     alt={p.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-rose">
